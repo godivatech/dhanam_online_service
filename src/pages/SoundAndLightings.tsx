@@ -184,6 +184,81 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: "gallery-10",
     title: "Stage Event & Acoustic Archive 10",
     image: "/images/lighitng%20website%20gallery/10.png"
+  },
+  {
+    id: "gallery-11",
+    title: "Stage Event & Acoustic Archive 11",
+    image: "/images/lighitng%20website%20gallery/11.png"
+  },
+  {
+    id: "gallery-12",
+    title: "Stage Event & Acoustic Archive 12",
+    image: "/images/lighitng%20website%20gallery/12.png"
+  },
+  {
+    id: "gallery-13",
+    title: "Stage Event & Acoustic Archive 13",
+    image: "/images/lighitng%20website%20gallery/13.png"
+  },
+  {
+    id: "gallery-14",
+    title: "Stage Event & Acoustic Archive 14",
+    image: "/images/lighitng%20website%20gallery/14.png"
+  },
+  {
+    id: "gallery-15",
+    title: "Stage Event & Acoustic Archive 15",
+    image: "/images/lighitng%20website%20gallery/15.png"
+  },
+  {
+    id: "gallery-16",
+    title: "Stage Event & Acoustic Archive 16",
+    image: "/images/lighitng%20website%20gallery/16.png"
+  },
+  {
+    id: "gallery-17",
+    title: "Stage Event & Acoustic Archive 17",
+    image: "/images/lighitng%20website%20gallery/17.png"
+  },
+  {
+    id: "gallery-18",
+    title: "Stage Event & Acoustic Archive 18",
+    image: "/images/lighitng%20website%20gallery/18.png"
+  },
+  {
+    id: "gallery-19",
+    title: "Stage Event & Acoustic Archive 19",
+    image: "/images/lighitng%20website%20gallery/19.png"
+  },
+  {
+    id: "gallery-20",
+    title: "Stage Event & Acoustic Archive 20",
+    image: "/images/lighitng%20website%20gallery/20.png"
+  },
+  {
+    id: "gallery-21",
+    title: "Stage Event & Acoustic Archive 21",
+    image: "/images/lighitng%20website%20gallery/21.png"
+  },
+  {
+    id: "gallery-22",
+    title: "Stage Event & Acoustic Archive 22",
+    image: "/images/lighitng%20website%20gallery/22.png"
+  },
+  {
+    id: "gallery-23",
+    title: "Stage Event & Acoustic Archive 23",
+    image: "/images/lighitng%20website%20gallery/23.png"
+  },
+  {
+    id: "gallery-24",
+    title: "Stage Event & Acoustic Archive 24",
+    image: "/images/lighitng%20website%20gallery/24.png"
+  },
+  {
+    id: "gallery-25",
+    title: "Stage Event & Acoustic Archive 25",
+    image: "/images/lighitng%20website%20gallery/25.png"
   }
 ];
 
@@ -193,6 +268,21 @@ export default function SoundAndLightings() {
 
   // Gallery Section State
   const [activeLightboxImage, setActiveLightboxImage] = useState<GalleryItem | null>(null);
+  const [galleryPage, setGalleryPage] = useState(1);
+  const GALLERY_PER_PAGE = 6;
+  const totalGalleryPages = Math.ceil(GALLERY_ITEMS.length / GALLERY_PER_PAGE);
+  const paginatedGalleryItems = GALLERY_ITEMS.slice(
+    (galleryPage - 1) * GALLERY_PER_PAGE,
+    galleryPage * GALLERY_PER_PAGE
+  );
+
+  const handleGalleryPageChange = (page: number) => {
+    setGalleryPage(page);
+    const el = document.getElementById("gallery");
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   // Quote Generator Form State
   const [eventType, setEventType] = useState("Wedding");
@@ -498,6 +588,42 @@ Please share your availability and package quote. Thank you!`;
                 Silent Generator Fleets
               </div>
             </div>
+
+            {/* Simple Pagination */}
+            {totalGalleryPages > 1 && (
+              <div className="mt-10 flex items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleGalleryPageChange(Math.max(1, galleryPage - 1))}
+                  disabled={galleryPage === 1}
+                  className="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-[#DCE3EA] bg-white text-[#102F56] hover:border-[#D97706] disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                >
+                  Prev
+                </button>
+                {Array.from({ length: totalGalleryPages }, (_, i) => i + 1).map((page) => (
+                  <button
+                    key={page}
+                    type="button"
+                    onClick={() => handleGalleryPageChange(page)}
+                    className={`w-9 h-9 rounded-xl text-xs font-bold transition-colors border ${
+                      galleryPage === page
+                        ? "bg-[#102F56] text-white border-[#102F56]"
+                        : "bg-white text-[#102F56] border-[#DCE3EA] hover:border-[#D97706]"
+                    }`}
+                  >
+                    {page}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => handleGalleryPageChange(Math.min(totalGalleryPages, galleryPage + 1))}
+                  disabled={galleryPage === totalGalleryPages}
+                  className="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-[#DCE3EA] bg-white text-[#102F56] hover:border-[#D97706] disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                >
+                  Next
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -571,6 +697,42 @@ Please share your availability and package quote. Thank you!`;
                 </div>
               </div>
             </div>
+
+            {/* Simple Pagination */}
+            {totalGalleryPages > 1 && (
+              <div className="mt-10 flex items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleGalleryPageChange(Math.max(1, galleryPage - 1))}
+                  disabled={galleryPage === 1}
+                  className="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-[#DCE3EA] bg-white text-[#102F56] hover:border-[#D97706] disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                >
+                  Prev
+                </button>
+                {Array.from({ length: totalGalleryPages }, (_, i) => i + 1).map((page) => (
+                  <button
+                    key={page}
+                    type="button"
+                    onClick={() => handleGalleryPageChange(page)}
+                    className={`w-9 h-9 rounded-xl text-xs font-bold transition-colors border ${
+                      galleryPage === page
+                        ? "bg-[#102F56] text-white border-[#102F56]"
+                        : "bg-white text-[#102F56] border-[#DCE3EA] hover:border-[#D97706]"
+                    }`}
+                  >
+                    {page}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => handleGalleryPageChange(Math.min(totalGalleryPages, galleryPage + 1))}
+                  disabled={galleryPage === totalGalleryPages}
+                  className="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-[#DCE3EA] bg-white text-[#102F56] hover:border-[#D97706] disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                >
+                  Next
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -699,6 +861,42 @@ Please share your availability and package quote. Thank you!`;
                 <li>• Dry Ice Fog & CO2 Cryo Cannons</li>
               </ul>
             </div>
+
+            {/* Simple Pagination */}
+            {totalGalleryPages > 1 && (
+              <div className="mt-10 flex items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleGalleryPageChange(Math.max(1, galleryPage - 1))}
+                  disabled={galleryPage === 1}
+                  className="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-[#DCE3EA] bg-white text-[#102F56] hover:border-[#D97706] disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                >
+                  Prev
+                </button>
+                {Array.from({ length: totalGalleryPages }, (_, i) => i + 1).map((page) => (
+                  <button
+                    key={page}
+                    type="button"
+                    onClick={() => handleGalleryPageChange(page)}
+                    className={`w-9 h-9 rounded-xl text-xs font-bold transition-colors border ${
+                      galleryPage === page
+                        ? "bg-[#102F56] text-white border-[#102F56]"
+                        : "bg-white text-[#102F56] border-[#DCE3EA] hover:border-[#D97706]"
+                    }`}
+                  >
+                    {page}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => handleGalleryPageChange(Math.min(totalGalleryPages, galleryPage + 1))}
+                  disabled={galleryPage === totalGalleryPages}
+                  className="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-[#DCE3EA] bg-white text-[#102F56] hover:border-[#D97706] disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                >
+                  Next
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -719,7 +917,7 @@ Please share your availability and package quote. Thank you!`;
           {/* Gallery Showcase Content - 2-Sided Grid */}
           <div className="max-w-6xl mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-              {GALLERY_ITEMS.map((item) => (
+              {paginatedGalleryItems.map((item) => (
                 <motion.div
                   key={item.id}
                   layout
@@ -747,6 +945,42 @@ Please share your availability and package quote. Thank you!`;
                 </motion.div>
               ))}
             </div>
+
+            {/* Simple Pagination */}
+            {totalGalleryPages > 1 && (
+              <div className="mt-10 flex items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleGalleryPageChange(Math.max(1, galleryPage - 1))}
+                  disabled={galleryPage === 1}
+                  className="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-[#DCE3EA] bg-white text-[#102F56] hover:border-[#D97706] disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                >
+                  Prev
+                </button>
+                {Array.from({ length: totalGalleryPages }, (_, i) => i + 1).map((page) => (
+                  <button
+                    key={page}
+                    type="button"
+                    onClick={() => handleGalleryPageChange(page)}
+                    className={`w-9 h-9 rounded-xl text-xs font-bold transition-colors border ${
+                      galleryPage === page
+                        ? "bg-[#102F56] text-white border-[#102F56]"
+                        : "bg-white text-[#102F56] border-[#DCE3EA] hover:border-[#D97706]"
+                    }`}
+                  >
+                    {page}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => handleGalleryPageChange(Math.min(totalGalleryPages, galleryPage + 1))}
+                  disabled={galleryPage === totalGalleryPages}
+                  className="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-[#DCE3EA] bg-white text-[#102F56] hover:border-[#D97706] disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                >
+                  Next
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -993,6 +1227,42 @@ Please share your availability and package quote. Thank you!`;
                 <strong>Email:</strong> events@abdhanam.com
               </p>
             </div>
+
+            {/* Simple Pagination */}
+            {totalGalleryPages > 1 && (
+              <div className="mt-10 flex items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleGalleryPageChange(Math.max(1, galleryPage - 1))}
+                  disabled={galleryPage === 1}
+                  className="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-[#DCE3EA] bg-white text-[#102F56] hover:border-[#D97706] disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                >
+                  Prev
+                </button>
+                {Array.from({ length: totalGalleryPages }, (_, i) => i + 1).map((page) => (
+                  <button
+                    key={page}
+                    type="button"
+                    onClick={() => handleGalleryPageChange(page)}
+                    className={`w-9 h-9 rounded-xl text-xs font-bold transition-colors border ${
+                      galleryPage === page
+                        ? "bg-[#102F56] text-white border-[#102F56]"
+                        : "bg-white text-[#102F56] border-[#DCE3EA] hover:border-[#D97706]"
+                    }`}
+                  >
+                    {page}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => handleGalleryPageChange(Math.min(totalGalleryPages, galleryPage + 1))}
+                  disabled={galleryPage === totalGalleryPages}
+                  className="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-[#DCE3EA] bg-white text-[#102F56] hover:border-[#D97706] disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                >
+                  Next
+                </button>
+              </div>
+            )}
           </div>
 
           <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/50">
@@ -1001,6 +1271,42 @@ Please share your availability and package quote. Thank you!`;
               <Link href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
               <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
             </div>
+
+            {/* Simple Pagination */}
+            {totalGalleryPages > 1 && (
+              <div className="mt-10 flex items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleGalleryPageChange(Math.max(1, galleryPage - 1))}
+                  disabled={galleryPage === 1}
+                  className="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-[#DCE3EA] bg-white text-[#102F56] hover:border-[#D97706] disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                >
+                  Prev
+                </button>
+                {Array.from({ length: totalGalleryPages }, (_, i) => i + 1).map((page) => (
+                  <button
+                    key={page}
+                    type="button"
+                    onClick={() => handleGalleryPageChange(page)}
+                    className={`w-9 h-9 rounded-xl text-xs font-bold transition-colors border ${
+                      galleryPage === page
+                        ? "bg-[#102F56] text-white border-[#102F56]"
+                        : "bg-white text-[#102F56] border-[#DCE3EA] hover:border-[#D97706]"
+                    }`}
+                  >
+                    {page}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => handleGalleryPageChange(Math.min(totalGalleryPages, galleryPage + 1))}
+                  disabled={galleryPage === totalGalleryPages}
+                  className="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-[#DCE3EA] bg-white text-[#102F56] hover:border-[#D97706] disabled:opacity-40 disabled:pointer-events-none transition-colors"
+                >
+                  Next
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </footer>
